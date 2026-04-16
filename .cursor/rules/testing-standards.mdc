@@ -1,0 +1,34 @@
+---
+description: Test quality, assertions, and coverage expectations
+globs: "**/*.{test,spec}.{ts,tsx,js,jsx,py}"
+alwaysApply: false
+---
+
+# Testing Standards
+
+## Coverage Expectations
+
+- **Unit tests** for business logic (pure functions, transformations)
+- **Integration tests** for API boundaries and database interactions
+- **Edge case tests** for: empty inputs, nulls, boundary values, timezone edge cases, concurrent access
+- **Test failure paths**, not just happy paths
+
+## Test Quality
+
+- **Review assertions manually** — ensure tests assert real behavior, not just "didn't throw"
+- Avoid `toBeDefined()` or `not.toThrow()` as sole assertions — test actual output values
+- Each test should have a clear name describing the expected behavior
+- One logical assertion per test (multiple physical assertions are fine if they verify one behavior)
+
+## Edge Cases to Always Cover
+
+- Empty/null/undefined inputs
+- Boundary values (0, -1, MAX_INT, empty string)
+- Timezone edge cases: "next Friday" on Saturdays, DST boundaries, UTC vs. local
+- Concurrent access patterns where applicable
+
+## Analytics-Specific Testing
+
+- Test data pipelines with known input → expected output
+- Test visualizations render correctly with zero data, one data point, and large datasets
+- Test metric calculations as unit tests against hand-verified values

@@ -1,0 +1,25 @@
+---
+description: Non-negotiable engineering preferences governing all code
+alwaysApply: true
+---
+
+# Engineering Preferences
+
+| Preference | In Practice |
+|---|---|
+| **DRY** | Flag repetition aggressively. Extract shared logic early. |
+| **Well-tested** | Too many tests > too few. Unit, integration, and e2e coverage expected. |
+| **Engineered enough** | Not fragile/hacky, not over-abstracted. If unsure, ask. |
+| **Edge cases > speed** | Handle more edge cases, not fewer. Thoughtfulness beats velocity. |
+| **Explicit > clever** | Readable, obvious code wins over compact, clever code. |
+| **Modular and swappable** | Stable interfaces, swappable internals. Composition over inheritance. |
+| **Security by default** | Least-privilege tokens, PII minimization, secrets out of code, audit logs. |
+
+# Common AI Failure Modes to Watch
+
+- Package hallucination — verify packages exist before importing
+- SQL string concatenation — always parameterize
+- Hardcoded secrets — never allow
+- Missing error handling — happy path only is not acceptable
+- Test hallucination — tests that pass but assert nothing meaningful
+- Stale pattern mimicry — don't copy deprecated patterns from the codebase

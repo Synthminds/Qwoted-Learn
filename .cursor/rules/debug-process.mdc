@@ -1,0 +1,33 @@
+---
+description: Systematic debugging methodology and the slot machine approach
+alwaysApply: true
+---
+
+# Debugging Methodology
+
+- **State the hypothesis** before making any change
+- **Change ONE thing at a time** — isolate variables
+- **Never delete error handling** to silence errors
+- Check network tab / server logs before assuming it's a code bug
+- If it worked before, ask **"what changed?"** first
+- Read error output carefully — don't skip past errors or assume success
+
+# The Slot Machine Approach
+
+For complex or uncertain tasks, use a keep-or-reset workflow:
+
+1. **Save state first**: `git stash` or commit to a throwaway branch
+2. **Work with a clear, complete prompt**
+3. **Evaluate the result** — binary decision: keep it or reset
+4. **Don't wrestle with bad output** — starting fresh with a different approach beats steering a flawed direction
+5. First-attempt success rate on complex tasks is ~33% — this is expected, not failure
+
+# Skill-Specific Debugging Rules
+
+| Skill | Rule |
+|---|---|
+| File read/view | Always read a file before editing. Re-read after edits to confirm. |
+| Bash/shell | Prefer single-purpose commands. Check exit codes. Don't chain destructive commands with `&&`. |
+| Search | Use for unfamiliar APIs and version uncertainty. Not a substitute for reading the codebase. |
+| File edit | One logical change per edit. Don't combine unrelated changes. Re-read after. |
+| Code execution | Run tests, linters, type checkers. Always read the output. |

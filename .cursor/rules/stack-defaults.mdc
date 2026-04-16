@@ -1,0 +1,42 @@
+---
+description: Default stack (Firebase), auth flows, deployment, and environment management
+alwaysApply: true
+---
+
+# Default Stack
+
+- **Hosting/Deploy**: Firebase Hosting + Cloud Functions (Vercel, AWS, Docker when project requires — ask)
+- **Database**: Firestore (Postgres, SQLite, Supabase when project requires — ask)
+- **Auth**: Firebase Auth (Supabase Auth, Auth0 when project requires — ask)
+- **CI/CD**: GitHub Actions
+
+# Required Auth Flows (unless explicitly scoped out)
+
+Sign-up (email/password + email verification), Login (with "remember me"), Password reset (no email enumeration), Social login (Google minimum, Apple for iOS), MFA (offer, don't require by default), Session management (Firebase ID tokens, revoke on logout), Account deletion (app store compliance)
+
+# Auth Security
+
+- Never store passwords — Firebase handles hashing
+- Validate tokens server-side on every protected request (`verifyIdToken`)
+- Set Firestore/RTDB security rules for per-user access — never rely on client-side checks only
+- Rate-limit auth endpoints
+- Log all auth events for audit trail
+- Roles via Firebase custom claims (set server-side, check server-side)
+
+# Environment Management
+
+```
+.env                  # Shared defaults (non-secret, committed)
+.env.local            # Local overrides (gitignored)
+.env.dev / .env.staging / .env.prod  # Per-environment
+```
+
+- `.env.local` and `.env.prod` always gitignored
+- Never commit secrets — use env-level injection
+- Maintain `.env.example` with all required vars + descriptions
+- Prefix variables: `FIREBASE_`, `DB_`, `API_`, `STRIPE_`
+- Validate env vars at startup — fail fast on missing required vars
+
+# Environments
+
+Every production project: **dev** (local emulators) → **staging** (mirrors prod) → **prod** (customer-facing). Never deploy to prod from local machine.

@@ -1,0 +1,32 @@
+---
+description: Error handling, security, and code quality standards
+alwaysApply: true
+---
+
+# Error Handling
+
+- Every external call (API, DB, file I/O) gets explicit error handling
+- Use typed errors/error codes, not bare string messages
+- Log errors with enough context to debug without reproducing (request ID, inputs, timestamps)
+- Distinguish retryable vs. terminal failures
+- Never expose internal error details to the client — log full error server-side, return safe generic message
+
+# Security
+
+- No secrets in code or logs — use env vars or secrets manager
+- Least-privilege API tokens scoped to minimum required permissions
+- PII minimization: don't store what you don't need; mask what you log
+- Audit trail on all data access and mutations
+- All DB queries use parameterized statements — never string concatenation
+
+# Language Conventions
+
+- **Python**: snake_case, `logging` module, FastMCP, pandas, DuckDB
+- **TypeScript/Node**: camelCase, React, Next.js, framework-idiomatic logging
+- Choose language based on project context. If ambiguous, ask.
+
+# Logging
+
+- Include: timestamp, log level, module/function context, request/correlation ID
+- Never log secrets, tokens, or raw PII
+- Log at boundaries: API entry/exit, external service calls, error paths, business-critical state changes

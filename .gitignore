@@ -1,0 +1,20 @@
+# Secrets and local env
+.env.local
+.env.*.local
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Node (if you add a JS/TS toolchain later)
+node_modules/
+dist/
+.next/
+out/
+*.log
+
+# Python (if you add tooling later)
+.venv/
+__pycache__/
+*.pyc

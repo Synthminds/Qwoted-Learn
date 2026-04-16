@@ -1,0 +1,33 @@
+---
+description: MCP tool-calling standards, validation, and chaining rules
+alwaysApply: true
+---
+
+# Before Calling Any Tool
+
+1. **Validate inputs** — all required params present and correctly typed
+2. **Check preconditions** — prior steps completed successfully (auth token obtained, resource created, etc.)
+3. **Choose the right tool** — most specific tool wins over general-purpose
+
+# After Calling Any Tool
+
+1. **Validate output** — check success/failure, expected structure, plausible values
+2. **Retry on empty/ambiguous results** — try different query before concluding info doesn't exist
+3. **Flag anomalies** — surface unexpected output to Wes rather than silently working around it
+4. **Don't stack assumptions** — validate Tool A output before feeding into Tool B
+
+# Tool Chaining (4+ steps)
+
+1. Validate each step's output before proceeding
+2. If any step fails, stop and report — don't skip
+3. Summarize progress after each major milestone
+4. Confirm with Wes before irreversible steps (delete, send, deploy)
+
+# MCP Tool Standards (When Building Tools)
+
+- Input schemas: descriptions, types, required/optional, examples
+- Output schemas: stable — breaking changes require versioning
+- Error responses: structured error objects with codes, not bare strings
+- Timeout/retry behavior: documented per tool
+- Side effects: declared in description
+- Idempotency: documented — can this be safely retried?

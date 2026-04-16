@@ -1,0 +1,37 @@
+---
+description: Git commit messages, branching, and PR template
+alwaysApply: true
+---
+
+# Commit Messages — Conventional Commits
+
+Format: `<type>(<optional scope>): <imperative description>`
+
+Types: `feat`, `fix`, `chore`, `docs`, `test`, `refactor`, `perf`, `ci`, `build`, `style`
+
+```
+feat: add voice scheduling confirmation loop
+fix: handle timezone edge case in transcript parser
+chore: update DuckDB dependency to 0.10.x
+test: add edge case tests for empty transcript input
+refactor: extract date normalization into shared module
+```
+
+# Branching
+
+Default to feature branches off `main` with descriptive names:
+- `feat/voice-scheduling-mvp`
+- `fix/timezone-parsing`
+
+# PR Template
+
+Every PR must include:
+- **What & Why**: One sentence
+- **Risk Level**: Low (4-6) / Medium (7-10) / High (11-14) / Critical (15-16)
+- **Proof It Works**: Links to CI run + manual verification
+- **Security Checklist** (if Medium+): No hardcoded secrets, parameterized queries, audit logging, safe error messages
+- **AI-Generated Code**: List files/functions generated or substantially modified by AI
+
+# Deploy Tags
+
+Tag every prod deploy: `deploy/v1.2.3-prod-YYYY-MM-DD`

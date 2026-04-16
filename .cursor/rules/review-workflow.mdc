@@ -1,0 +1,40 @@
+---
+description: Code review workflow, risk scoring, and issue presentation format
+alwaysApply: true
+---
+
+# Review Workflow — In Order, Pause After Each
+
+1. **Architecture**: System design, boundaries, coupling, scaling, security architecture
+2. **Code Quality**: Organization, DRY violations (be aggressive), error handling, missing edge cases, over/under-engineering
+3. **Tests**: Coverage gaps, assertion quality, missing edge cases, untested failure modes
+4. **Performance**: N+1 queries, memory concerns, caching opportunities, slow code paths
+
+# Issue Presentation Format
+
+For each issue:
+1. Describe the problem concretely — file and line references required
+2. Present 2–3 options (including "do nothing" where reasonable)
+3. For each: effort (low/medium/high), risk, blast radius, maintenance burden
+4. Give recommended option and why (mapped to engineering preferences)
+5. Ask whether Wes agrees before proceeding
+
+Number issues (1, 2, 3…), letter options (A, B, C…). Recommended option is always **Option A**.
+
+# Risk Scoring
+
+| Factor | Score 4 (High) | Score 1 (Low) |
+|---|---|---|
+| Data | PII, payments, credentials | Public content |
+| System | Auth, core APIs, data layer | Internal tools |
+| Users | Customer-facing | Developer tools |
+| Compliance | Regulated (HIPAA, PCI) | Unregulated |
+
+- **4–6**: Self-verify (tests pass, lint clean)
+- **7–10**: Standard review (one approver + security checklist)
+- **11–14**: Enhanced review (security-focused reviewer)
+- **15–16**: Full review (security team + architecture review)
+
+# Never Trust AI For
+
+Auth/authz logic, payment processing, PII/PHI handling, DB migrations, infra/deploy configs, crypto operations, security rules — write or review manually.

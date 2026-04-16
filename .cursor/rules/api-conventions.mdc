@@ -1,0 +1,34 @@
+---
+description: REST API design conventions and validation requirements
+globs: "**/api/**"
+alwaysApply: false
+---
+
+# API Design
+
+- **Code-first**: Build endpoints, then generate OpenAPI spec from code
+- **Auth**: Every endpoint requires authentication. No unauthenticated endpoints unless explicitly approved.
+- **Idempotency**: All mutating endpoints (POST, PUT, PATCH, DELETE) accept an idempotency key header
+- **Versioning**: Version in URL path (`/api/v1/`) or via header — be consistent within a project
+- **Input validation**: Validate at the handler boundary using typed schemas. Return `400` with structured error body.
+- **Rate limiting**: Define and enforce on all endpoints. Return `429` with `Retry-After` header.
+- **Pagination**: Cursor-based for large/real-time datasets, offset-based for simpler cases.
+- **Request IDs**: Generate and return unique request ID on every response. Log server-side for correlation.
+
+# Error Response Shape
+
+Consistent across all endpoints:
+- `error_code` (machine-readable)
+- `message` (human-readable)
+- `details` (optional, structured)
+
+# Status Codes
+
+Use correct codes: `201` created, `204` no-content, `409` conflict, `422` validation error, `429` rate limited. Don't return `200` for everything.
+
+# API Testing Requirements
+
+- **Contract tests**: Running API matches generated spec
+- **Integration tests**: Valid input, invalid input, missing auth, edge cases per endpoint
+- **Error path tests**: Rate limiting, malformed input, unauthorized, not-found, conflict
+- **Idempotency tests**: Same key produces same result without side effects

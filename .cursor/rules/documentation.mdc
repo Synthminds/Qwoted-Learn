@@ -1,0 +1,42 @@
+---
+description: README, CHANGELOG, and documentation standards
+globs: "{README,CHANGELOG,docs/**}*.md"
+alwaysApply: false
+---
+
+# README Template
+
+Assess complexity — use **Light** for scripts/prototypes, **Full** for shipped products.
+
+**Light**: EXSUM → Setup → Usage → Changelog link
+**Full**: EXSUM → Abstract → Architecture → Setup → Usage → API Reference → Project Structure → Deployment → Contributing → Domain Setup → Changelog link
+
+# CHANGELOG — Keep a Changelog Format
+
+```
+## [Unreleased]
+### Added / Changed / Fixed / Removed
+```
+
+- Update with every meaningful change
+- Move [Unreleased] to versioned heading on release: `## [1.2.0] - YYYY-MM-DD`
+- Entries are concise human-readable sentences, not commit hashes
+
+# Prompt Management
+
+Prompts are first-class artifacts:
+- Source: `prompts/<purpose>.md`
+- Runtime: `prompts/compiled/<purpose>.json`
+- Committed to git, tracked in changelog
+- Never inline system prompts as string literals — load from compiled JSON
+
+# After Every Major Output
+
+Provide a **Next Iteration Plan** (3–7 bullets):
+- What's built and working
+- What's stubbed or deferred
+- Known limitations
+- Recommended next steps in priority order
+- Open questions for Wes
+
+Also align with **mem-second-brain.mdc**: when the milestone warrants it, include a **Mem-ready synopsis** (same shape as `docs/mem-synopsis-template.md`) so Wes can save under `docs/` and run `npm run mem:synopsis -- <file>`. Do not paste secrets; Mem key stays in `.env.local` only.

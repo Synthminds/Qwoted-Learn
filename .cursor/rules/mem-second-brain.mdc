@@ -1,0 +1,41 @@
+---
+description: Mem.ai as indexed second brain — capture project summaries every workflow
+alwaysApply: true
+---
+
+# Second brain: Mem (not Obsidian)
+
+Wes uses **Mem.ai** for indexed, searchable long-term knowledge — not Obsidian. Treat Mem as the durable record of **what we decided, what shipped, and what is still open**.
+
+## When to write to Mem
+
+Do this after **every meaningful milestone**, not only at release:
+
+- End of a focused work session (same day is fine)
+- After merging a PR or finishing a feature slice
+- After architecture or planning decisions that future-you will need
+- When onboarding context would help the next session (stack, env quirks, URLs)
+
+## What to capture (structured)
+
+Use `docs/mem-synopsis-template.md` as the shape. Minimum fields: **date**, **summary**, **decisions**, **done**, **deferred**, **next**, **open questions**. Include repo link: `https://github.com/Synthminds/Qwoted-Learn`.
+
+## How to send to Mem (never expose the key)
+
+1. Wes keeps `MEM_API_KEY` only in **`.env.local`** (gitignored). Never put the key in rules, README body, commits, or chat logs.
+2. Save the synopsis as a markdown file under `docs/` (e.g. `docs/synopsis-2026-04-15.md`).
+3. Run from repo root:
+
+   `npm run mem:synopsis -- docs/synopsis-2026-04-15.md`
+
+4. Confirm the script prints a success line; on failure, read the error (no key echo), fix, retry.
+
+## Agent behavior
+
+- After **major output** (feature done, plan agreed, significant debug): include a **Mem-ready synopsis** in the reply (markdown block Wes can paste into `docs/` and run the command), **or** if Wes has confirmed local env is set up, propose the exact `npm run mem:synopsis -- <file>` command for the file you created.
+- Do not claim Mem was updated unless Wes ran the script or automation with a valid key.
+- If `MEM_API_KEY` is missing, say so once and point to `.env.example` — do not ask Wes to paste the key into chat.
+
+## Optional instructions
+
+Wes may set `MEM_IT_INSTRUCTIONS` in `.env.local` to steer how Mem classifies entries (default is set in `scripts/mem-synopsis.mjs`).

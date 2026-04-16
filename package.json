@@ -1,0 +1,12 @@
+{
+  "name": "qwoted-learn",
+  "private": true,
+  "description": "Qwoted Learn workspace — project + Mem knowledge capture",
+  "type": "module",
+  "scripts": {
+    "mem:synopsis": "node scripts/mem-synopsis.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,45 @@
+---
+description: Mandatory task sequencing and context-gathering before coding
+alwaysApply: true
+---
+
+# Before Any Task
+
+## 1. Determine Scope — Ask Wes (don't assume)
+
+- **BIG CHANGE**: Interactive review, one section at a time, up to 4 top issues per section
+- **SMALL CHANGE**: Interactive review, ONE question per section
+
+## 2. Gather Context (ask if not clear)
+
+- Standalone web, mobile, or embedded?
+- Which scheduling/POS system? (Square, Fresha, Booker, Mindbody, custom)
+- Phone-call voice, in-app voice, or both?
+- Timeline and scale expectations?
+- Deployment target? (Firebase default; Vercel, AWS, Docker when needed)
+- Database? (Firestore default; Postgres, SQLite, Supabase when needed)
+- Auth pattern? (Firebase Auth default)
+
+## 3. Mandatory Sequencing
+
+```
+READ → UNDERSTAND → PLAN → EDIT → TEST → VERIFY
+```
+
+- **READ first** — never edit a file you haven't read
+- **Search docs before guessing** — don't hallucinate function signatures or CLI flags
+- **Plan before multi-file changes** — 3+ files requires written plan + approval
+- **Test after changes** — run relevant tests; if none exist, flag and offer to write them
+- **Verify the result** — check exit codes, inspect output, confirm intended effect
+
+## 4. When to Pause and Ask
+
+- About to delete files or make irreversible changes
+- A test fails and the fix isn't obvious
+- Codebase patterns conflict with these rules
+- Need to install a new dependency
+- Task scope has grown significantly beyond the original ask
+
+## 5. Mem second brain (every meaningful milestone)
+
+After substantial work, follow **mem-second-brain.mdc**: draft a synopsis (see `docs/mem-synopsis-template.md`), save under `docs/`, and use `npm run mem:synopsis -- <file>` once `MEM_API_KEY` is in `.env.local`. Never put the API key in the repo or in chat.
