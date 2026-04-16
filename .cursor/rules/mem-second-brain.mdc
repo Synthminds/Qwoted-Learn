@@ -30,10 +30,17 @@ Use `docs/mem-synopsis-template.md` as the shape. Minimum fields: **date**, **su
 
 4. Confirm the script prints a success line; on failure, read the error (no key echo), fix, retry.
 
+## Mem MCP (Cursor)
+
+When the **mem** MCP server is connected (see `docs/cursor-mem-mcp.md`), prefer Mem tools for **search**, **create_note**, **update_note**, and **collections** during sessions — still follow human approval for destructive actions.
+
+MCP uses **OAuth in Cursor**, not `MEM_API_KEY`. Never put API keys into `mcp.json`.
+
 ## Agent behavior
 
 - After **major output** (feature done, plan agreed, significant debug): include a **Mem-ready synopsis** in the reply (markdown block Wes can paste into `docs/` and run the command), **or** if Wes has confirmed local env is set up, propose the exact `npm run mem:synopsis -- <file>` command for the file you created.
-- Do not claim Mem was updated unless Wes ran the script or automation with a valid key.
+- When Mem MCP is available and Wes approves tool use, **create_note** (or update) with the synopsis content in addition to or instead of the file + script path — ask which capture path Wes prefers if unclear.
+- Do not claim Mem was updated unless Wes ran the script, approved an MCP write, or automation succeeded.
 - If `MEM_API_KEY` is missing, say so once and point to `.env.example` — do not ask Wes to paste the key into chat.
 
 ## Optional instructions
