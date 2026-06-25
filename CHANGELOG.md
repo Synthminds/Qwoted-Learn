@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Root `CLAUDE.md` — project engineering contract adopting the 31-layer
+  full-stack AI stack (active/deferred per repo scope) and the loop protocol
 - Mem MCP Cursor config (`.cursor/mcp.json`) and setup doc `docs/cursor-mem-mcp.md`
 
 ### Changed
